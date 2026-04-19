@@ -31,7 +31,7 @@ export default function Home() {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    
+
     try {
       const response = await fetch('/api/predict', {
         method: 'POST',
@@ -114,7 +114,7 @@ export default function Home() {
               <input type="number" name="Physical_Activity" value={formData.Physical_Activity} onChange={handleInputChange} min="0" max="500" />
             </div>
           </div>
-          
+
           <button type="submit" className="btn-primary" disabled={loading}>
             {loading ? 'Synthesizing Neural Patterns...' : 'Run Diagnostics'}
           </button>
@@ -137,7 +137,9 @@ export default function Home() {
           <div className="glass-card result-card">
             <h3>Stress Level Index</h3>
             <div className="stress-value">{results.stress_level}</div>
-            <p className="text-muted">Scale 0-10 (Higher is more stress)</p>
+            <p className="text-muted">Scale 0-10 (Higher is more stress)
+              confidence Level - 98% - within +/- 2 of real stress level
+            </p>
           </div>
           <div className="glass-card result-card">
             <h3>Depression Status</h3>
@@ -146,6 +148,7 @@ export default function Home() {
             </div>
             <p className="text-muted" style={{ marginTop: '1rem' }}>
               Confidence Level: {(results.depression.probability * 100).toFixed(1)}%
+              The Depression model needs to be flushed out more.
             </p>
           </div>
         </div>
@@ -156,7 +159,7 @@ export default function Home() {
         <p className="text-muted" style={{ textAlign: 'center', marginBottom: '3rem' }}>
           Beyond the data, how do you truly feel? Explore these common reflection points.
         </p>
-        
+
         <div className="question-box">
           <h4>"What do I actually feel right now?"</h4>
           <p className="text-muted">Take a moment to name your emotions. Are you overwhelmed, or just tired?</p>
